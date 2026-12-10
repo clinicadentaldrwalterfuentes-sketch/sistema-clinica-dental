@@ -108,20 +108,29 @@ function render() {
   $("pendingPatients").textContent =
     patients.filter(p => p.estado === "Pendiente").length;
 
-  const recent = [...patients].slice(-5).reverse();
+  // Ordenar por fecha: más reciente primero
+  const recent = [...patients]
+    .sort((a, b) =>
+      new Date(b.fecha) - new Date(a.fecha)
+    )
+    .slice(0, 5);
 
-  $("recentTable").innerHTML = recent.length ? recent.map(p => `
+  $("recentTable").innerHTML = recent.length ? recent.map((p, index) => `
+
     <tr>
-      <td>${escapeHTML(p.id)}</td>
+      <td>${index + 1}</td>
       <td>${escapeHTML(p.nombre)} ${escapeHTML(p.apellidos)}</td>
       <td>${escapeHTML(p.telefono)}</td>
       <td>${escapeHTML(p.fecha)}</td>
       <td>${statusBadge(p.estado)}</td>
     </tr>
+
   `).join("") : `
+
     <tr>
       <td colspan="5">Todavía no hay pacientes registrados.</td>
     </tr>
+
   `;
 
   renderPatients();
@@ -1053,8 +1062,4 @@ $("today").textContent = new Date().toLocaleDateString(
 
 
 prepareForm();
-
-
-prepareForm();
-render();
 
